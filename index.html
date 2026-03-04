@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gökdeniz Tesisat – Ankara Keçiören | 7/24 Tesisatçı</title>
+<meta name="description" content="Gökdeniz Tesisat - Ankara Keçiören'de 7/24 profesyonel tesisat hizmetleri. 4.9 yıldız, güvenilir ve uygun fiyatlı tesisat ustası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #0d3b7a;
+    --sky: #1a7fd4;
+    --cyan: #00c2e0;
+    --gold: #f5a623;
+    --white: #f8faff;
+    --gray: #8b9bb4;
+    --card: #0f1f3d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 70px;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,194,224,0.15);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 2px; color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo .drop {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--cyan), var(--sky));
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo .drop span {
+    transform: rotate(45deg); font-size: 1rem; color: #fff;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none; font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: var(--cyan); color: var(--navy); padding: 8px 20px;
+    border-radius: 30px; font-weight: 900; font-size: 0.85rem;
+    text-decoration: none; letter-spacing: 0.5px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,194,224,0.4); }
+
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 26px; height: 2px; background: var(--white); border-radius: 2px; transition: .3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5vw 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(26,127,212,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,194,224,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,194,224,0.12);
+    border: 1px solid rgba(0,194,224,0.3);
+    color: var(--cyan); border-radius: 30px;
+    padding: 6px 16px; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.6rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1; letter-spacing: 2px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-title .accent { color: var(--cyan); }
+
+  .hero-sub {
+    margin: 20px 0 36px;
+    font-size: 1.05rem; font-weight: 400;
+    color: var(--gray); max-width: 480px; line-height: 1.7;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--sky), var(--cyan));
+    color: var(--navy); padding: 14px 32px; border-radius: 40px;
+    font-weight: 900; font-size: 1rem; text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 24px rgba(0,194,224,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,194,224,0.45); }
+  .btn-secondary {
+    border: 2px solid rgba(255,255,255,0.2); color: var(--white);
+    padding: 14px 32px; border-radius: 40px; font-weight: 700;
+    font-size: 1rem; text-decoration: none; display: flex;
+    align-items: center; gap: 10px; transition: border-color .3s, background .3s;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); background: rgba(0,194,224,0.08); }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 50px;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem;
+    color: var(--cyan); line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* Hero right – pipe illustration */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; animation: fadeUp .8s .2s ease both;
+  }
+  .hero-card {
+    background: var(--card);
+    border: 1px solid rgba(0,194,224,0.2);
+    border-radius: 24px; padding: 40px 36px;
+    width: 100%; max-width: 380px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: -1px; left: 30px; right: 30px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  }
+  .hero-card-icon {
+    font-size: 3.5rem; margin-bottom: 20px;
+  }
+  .hero-card h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .hero-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+  .stars { color: var(--gold); font-size: 1.2rem; margin: 16px 0 8px; }
+  .review-meta { font-size: 0.78rem; color: var(--gray); }
+
+  .badge-float {
+    position: absolute; bottom: -20px; right: -20px;
+    background: linear-gradient(135deg, var(--gold), #e8941a);
+    color: var(--navy); border-radius: 50%; width: 90px; height: 90px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.7rem; text-align: center;
+    box-shadow: 0 8px 30px rgba(245,166,35,0.4);
+    line-height: 1.3;
+  }
+  .badge-float .big { font-size: 1.4rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SERVICES ── */
+  .section { padding: 90px 5vw; }
+  .section-label {
+    display: inline-block; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2.5px; color: var(--cyan);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 1.5px; line-height: 1.05; margin-bottom: 50px;
+  }
+  .section-title .muted { color: var(--gray); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px; padding: 32px 28px;
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: rgba(0,194,224,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(26,127,212,0.25), rgba(0,194,224,0.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 20px;
+    border: 1px solid rgba(0,194,224,0.2);
+  }
+  .service-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; }
+  .service-card p { font-size: 0.87rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .why-visual {
+    background: var(--card); border-radius: 24px; padding: 40px;
+    border: 1px solid rgba(0,194,224,0.15);
+    position: relative; overflow: hidden;
+  }
+  .why-visual::after {
+    content: '';
+    position: absolute; bottom: -80px; right: -80px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(0,194,224,0.1) 0%, transparent 70%);
+  }
+  .why-item {
+    display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px;
+  }
+  .why-item:last-child { margin-bottom: 0; }
+  .why-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: rgba(0,194,224,0.2);
+    line-height: 1; flex-shrink: 0; width: 44px;
+  }
+  .why-text h4 { font-weight: 800; margin-bottom: 6px; }
+  .why-text p { font-size: 0.87rem; color: var(--gray); line-height: 1.6; }
+
+  .why-features { display: flex; flex-direction: column; gap: 18px; }
+  .feature-pill {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--card); border-radius: 14px; padding: 20px 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color .3s, transform .3s;
+  }
+  .feature-pill:hover { border-color: rgba(0,194,224,0.3); transform: translateX(6px); }
+  .feature-pill-icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--sky), var(--cyan));
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .feature-pill h4 { font-weight: 800; font-size: 0.95rem; margin-bottom: 3px; }
+  .feature-pill p { font-size: 0.82rem; color: var(--gray); }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px;
+  }
+  .review-card {
+    background: var(--card); border-radius: 18px; padding: 28px;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: border-color .3s;
+  }
+  .review-card:hover { border-color: rgba(245,166,35,0.3); }
+  .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; }
+  .review-text { font-size: 0.9rem; color: #c5d0e8; line-height: 1.7; margin-bottom: 20px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.9rem; color: var(--navy); flex-shrink: 0;
+  }
+  .review-name { font-weight: 700; font-size: 0.9rem; }
+  .review-date { font-size: 0.75rem; color: var(--gray); margin-top: 2px; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    margin: 0 5vw 90px;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    border-radius: 28px; padding: 60px 8vw;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: '🔧';
+    position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+    font-size: 12rem; opacity: 0.07; pointer-events: none;
+  }
+  .cta-band h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: 1.5px; line-height: 1.1;
+  }
+  .cta-band p { color: rgba(255,255,255,0.75); margin-top: 8px; font-size: 0.95rem; }
+  .btn-white {
+    background: #fff; color: var(--blue); padding: 15px 36px;
+    border-radius: 40px; font-weight: 900; font-size: 1rem;
+    text-decoration: none; white-space: nowrap;
+    display: flex; align-items: center; gap: 10px;
+    transition: transform .2s, box-shadow .2s;
+    flex-shrink: 0;
+  }
+  .btn-white:hover { transform: scale(1.03); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+  }
+  .contact-info h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 1.5px; margin-bottom: 20px;
+  }
+  .contact-info p { color: var(--gray); line-height: 1.7; margin-bottom: 36px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+  }
+  .contact-icon {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(0,194,224,0.1); border: 1px solid rgba(0,194,224,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .contact-detail a { color: var(--white); text-decoration: none; font-weight: 700; font-size: 1rem; }
+  .contact-detail a:hover { color: var(--cyan); }
+  .contact-detail span { display: block; font-size: 0.78rem; color: var(--gray); margin-top: 2px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .map-embed {
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    height: 340px;
+  }
+  .map-embed iframe { width: 100%; height: 100%; border: 0; filter: invert(90%) hue-rotate(180deg); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 40px 5vw;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  }
+  footer p { font-size: 0.83rem; color: var(--gray); }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 2px; color: var(--white);
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    background: #25D366; color: #fff; border-radius: 50%;
+    width: 62px; height: 62px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+    text-decoration: none; transition: transform .3s, box-shadow .3s;
+    animation: waPop .5s 1s ease both;
+  }
+  .wa-btn:hover { transform: scale(1.12); box-shadow: 0 10px 36px rgba(37,211,102,0.6); }
+  .wa-btn svg { width: 32px; height: 32px; }
+  .wa-pulse {
+    position: absolute; top: 0; right: 0;
+    width: 18px; height: 18px; background: #ff4444;
+    border-radius: 50%; border: 2px solid var(--navy);
+    animation: wa-ring 2s infinite;
+  }
+  @keyframes wa-ring { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+  @keyframes waPop {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* open indicator */
+  .open-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.4);
+    color: #4ade80; border-radius: 20px; padding: 4px 12px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px;
+  }
+  .open-pill::before { content:'●'; animation: pulse 1.5s infinite; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 100px; }
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { margin-top: 50px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 70px; left: 0; right: 0;
+      background: rgba(10,22,40,0.97); padding: 20px 5vw; gap: 16px;
+      border-bottom: 1px solid rgba(0,194,224,0.15);
+    }
+    .hamburger { display: flex; }
+    .nav-cta-desktop { display: none; }
+  }
+  @media (max-width: 600px) {
+    .cta-band { text-align: center; justify-content: center; }
+    .hero-stats { gap: 24px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <div class="drop"><span>💧</span></div>
+    GÖKDENİZ TESİSAT
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#neden-biz">Neden Biz</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ul>
+  <a class="nav-cta nav-cta-desktop" href="tel:+905331388360">📞 Ara</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">7/24 Acil Servis</div>
+    <div class="open-pill">Şu anda açık</div>
+    <h1 class="hero-title">
+      ANKARA'NIN<br>
+      GÜVENİLİR<br>
+      <span class="accent">TESİSATÇISI</span>
+    </h1>
+    <p class="hero-sub">
+      Keçiören ve çevresinde hızlı, temiz ve uygun fiyatlı tesisat hizmetleri. 
+      Su kaçağından petek sorununa kadar tüm tesisat işleri için 7 gün 24 saat hizmetinizdeyiz.
+    </p>
+    <div class="hero-btns">
+      <a href="tel:+905331388360" class="btn-primary">📞 Hemen Ara</a>
+      <a href="https://wa.me/905331388360?text=Merhaba%2C%20tesisat%20hizmeti%20almak%20istiyorum." target="_blank" class="btn-secondary">💬 WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Google Puanı</div>
+      </div>
+      <div>
+        <div class="stat-num">44+</div>
+        <div class="stat-label">Mutlu Müşteri</div>
+      </div>
+      <div>
+        <div class="stat-num">7/24</div>
+        <div class="stat-label">Açık</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-icon">🏆</div>
+      <h3>En Yüksek Puan</h3>
+      <p>Google'da 44 yorumla Keçiören'in en beğenilen tesisat firması</p>
+      <div class="stars">★★★★★</div>
+      <div class="review-meta">44 doğrulanmış Google yorumu</div>
+    </div>
+    <div class="badge-float">
+      <span class="big">4.9</span>
+      <span>Google</span>
+      <span>Puanı</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="hizmetler">
+  <span class="section-label">Hizmetlerimiz</span>
+  <h2 class="section-title">TÜM TESİSAT<br><span class="muted">İŞLERİNİZ İÇİN</span></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💧</div>
+      <h3>Su Tesisatı</h3>
+      <p>Su kaçağı tespiti, boru değişimi, musluk ve vana montajı/onarımı.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚽</div>
+      <h3>Banyo & Tuvalet</h3>
+      <p>Klozet, duş kabini, küvet, lavabo montajı ve tıkanıklık açma.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔥</div>
+      <h3>Kombi & Kalorifer</h3>
+      <p>Kombi bakımı, petek temizliği, ısıtma sistemi kurulumu ve onarımı.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Doğalgaz Tesisatı</h3>
+      <p>Doğalgaz hattı döşeme, bağlantı ve sertifikalı montaj işlemleri.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Tıkanıklık Açma</h3>
+      <p>Lavabo, gider ve boru tıkanıklıklarında hızlı müdahale.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚨</div>
+      <h3>Acil Servis</h3>
+      <p>Hafta sonu, gece veya tatil fark etmez — hemen geliyoruz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="neden-biz" style="padding-top:0">
+  <div class="why-grid">
+    <div class="why-visual">
+      <span class="section-label">Fark Yaratan</span>
+      <h2 class="section-title" style="margin-bottom:36px">NEDEN<br>BİZ?</h2>
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-text">
+          <h4>Anında Müdahale</h4>
+          <p>Aradığınız anda yola çıkıyoruz. Cumartesi gece bile beklemiyorsunuz.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-text">
+          <h4>Temiz & Düzenli İşçilik</h4>
+          <p>İşimizi bitirince arkamızda hiçbir pislik bırakmayız. Profesyonel ekibimizle geliyoruz.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-text">
+          <h4>Dürüst Fiyatlandırma</h4>
+          <p>Gizli ücret yok. Küçük işlerde bazen hiç ücret almıyoruz bile.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-features">
+      <div class="feature-pill">
+        <div class="feature-pill-icon">⚡</div>
+        <div>
+          <h4>Hızlı Müdahale</h4>
+          <p>Keçiören ve çevresinde kısa sürede yanınızdayız</p>
+        </div>
+      </div>
+      <div class="feature-pill">
+        <div class="feature-pill-icon">🛡️</div>
+        <div>
+          <h4>Garantili İş</h4>
+          <p>Yaptığımız işin arkasında duruyoruz</p>
+        </div>
+      </div>
+      <div class="feature-pill">
+        <div class="feature-pill-icon">💬</div>
+        <div>
+          <h4>WhatsApp ile Kolayca Ulaşın</h4>
+          <p>Mesajınıza anında dönüş yapıyoruz</p>
+        </div>
+      </div>
+      <div class="feature-pill">
+        <div class="feature-pill-icon">🏫</div>
+        <div>
+          <h4>Sosyal Sorumluluk</h4>
+          <p>Okul ve ihtiyaç sahiplerine ücretsiz hizmet</p>
+        </div>
+      </div>
+      <div class="feature-pill">
+        <div class="feature-pill-icon">📅</div>
+        <div>
+          <h4>7/24 – 365 Gün Açık</h4>
+          <p>Resmi tatillerde de hizmetinizdeyiz</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="yorumlar" style="padding-top:0">
+  <span class="section-label">Müşteri Yorumları</span>
+  <h2 class="section-title">GERÇEK<br><span class="muted">DENEYIMLER</span></h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Cumartesi gece klozetin musluklarında sorun oluştu. Pazar sabahı çağırdım, hemen geldi abiler, çok hızlı çözdüler. Fiskiyede de sorun vardı, ücret almadan hallettiler. Gerçekten kaliteli hizmet, uygun fiyata. Çok teşekkürler!"</p>
+      <div class="review-author">
+        <div class="review-avatar">OD</div>
+        <div>
+          <div class="review-name">Özkan Demirci</div>
+          <div class="review-date">1 ay önce · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Tevfik Ünsal İlkokulu özel eğitim sınıfındaki öğrencilerin tuvalet sorunlarını bir telefonumuzla kısa sürede çözdüler. Üstelik ücret dahi kabul etmediler. İşlerini hakkıyla yapan, vicdan sahibi insanların hâlâ olduğunu görmek mutluluk verdi."</p>
+      <div class="review-author">
+        <div class="review-avatar">ZE</div>
+        <div>
+          <div class="review-name">Zehra ER</div>
+          <div class="review-date">4 ay önce · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Kaliteli ve profesyonel ekip. Bu işte gerçekten uzmanlar; yaptıkları iş son derece temiz ve titiz."</p>
+      <div class="review-author">
+        <div class="review-avatar">BG</div>
+        <div>
+          <div class="review-name">Bekir Güden</div>
+          <div class="review-date">2 ay önce · Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div>
+    <h2>ACİL TESİSAT SORUNU MU VAR?</h2>
+    <p>7/24 hizmetinizdeyiz — şimdi arayın, hemen gelelim.</p>
+  </div>
+  <a href="tel:+905331388360" class="btn-white">📞 +90 533 138 83 60</a>
+</div>
+
+<!-- CONTACT -->
+<section class="section" id="iletisim">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="section-label">Bize Ulaşın</span>
+      <h2>İLETİŞİM<br>BİLGİLERİ</h2>
+      <p>Sorularınız için bizi arayabilir, WhatsApp'tan mesaj atabilir ya da haritadan adresimizi bulabilirsiniz.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail">
+          <a href="tel:+905331388360">+90 533 138 83 60</a>
+          <span>7/24 Ulaşabilirsiniz</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div class="contact-detail">
+          <a href="https://wa.me/905331388360?text=Merhaba%2C%20tesisat%20hizmeti%20almak%20istiyorum." target="_blank">WhatsApp ile Yaz</a>
+          <span>Hızlı yanıt garantisi</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <a href="https://maps.app.goo.gl/TLEmEoXAV3inACJCA" target="_blank">Yayla, 1481. Cd 58/10, Keçiören/Ankara</a>
+          <span>Hizmet Bölgesi: Keçiören ve çevresi</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail">
+          <a href="#">Her gün 24 saat açık</a>
+          <span>Hafta sonu & tatil dahil</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3057.123456789!2d32.8594!3d39.9887!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d34f9c3b97fd9d%3A0x0!2sYayla%2C%201481.%20Cd%2058%2F10%2C%2006220%20Ke%C3%A7i%C3%B6ren%2FAnkara%2C%20T%C3%BCrkiye!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GÖKDENİZ TESİSAT</div>
+  <p>© 2025 Gökdeniz Tesisat · Keçiören, Ankara · 7/24 Hizmet</p>
+  <a href="tel:+905331388360" style="color:var(--cyan);font-weight:700;text-decoration:none;font-size:0.9rem;">+90 533 138 83 60</a>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/905331388360?text=Merhaba%2C%20tesisat%20hizmeti%20almak%20istiyorum." target="_blank" class="wa-btn" aria-label="WhatsApp ile iletişim">
+  <div class="wa-pulse"></div>
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  // close menu on link click
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+  // nav background on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').style.background =
+      window.scrollY > 40 ? 'rgba(10,22,40,0.98)' : 'rgba(10,22,40,0.92)';
+  });
+</script>
+</body>
+</html>
